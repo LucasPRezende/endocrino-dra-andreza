@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@source "../index.html";
+
+@theme {
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-brand-plum: #512462;
+  --color-brand-plum-dark: #3E1A4C;
+  --color-lavender-soft: #F3ECF6;
+  --color-offwhite: #FAFAFA;
+  --color-ink: #1E293B;
+  --color-emerald-cta: #10B981;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAFAFA;
+    color: #1E293B;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  :focus-visible {
+    outline: 3px solid #512462;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.is-scrolled {
+  background-color: rgba(250, 250, 250, 0.96);
+  box-shadow: 0 4px 20px -4px rgba(81, 36, 98, 0.12);
+}
+
+@page {
+  size: 460mm 650mm;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #site-header {
+    position: static !important;
+  }
+
+  [data-cta="flutuante"] {
+    display: none !important;
+  }
+
+  section,
+  footer,
+  article,
+  li[data-step-card],
+  [data-faq-accordion] > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

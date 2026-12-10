@@ -1,0 +1,5 @@
+# Substitua definir-dominio.com.br pelo domínio oficial antes de publicar
+User-agent: *
+Allow: /
+
+Sitemap: https://definir-dominio.com.br/sitemap.xml
