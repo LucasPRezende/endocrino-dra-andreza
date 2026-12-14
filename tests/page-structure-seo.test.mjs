@@ -79,7 +79,7 @@ describe("Estrutura Semântica, Diretrizes Visuais, SEO e Assets", () => {
     assert.equal(photo.getAttribute("fetchpriority"), "high");
   });
 
-  it("contém 6 cards de sintomas, 5 condições clínicas e 4 etapas de consulta", () => {
+  it("contém 6 cards de sinais clínicos, 5 condições clínicas e 4 etapas de consulta", () => {
     const symptomCards = doc.querySelectorAll("[data-symptom-card]");
     assert.equal(symptomCards.length, 6);
 
@@ -172,5 +172,32 @@ describe("Estrutura Semântica, Diretrizes Visuais, SEO e Assets", () => {
     assert.equal(/\bDra?\./i.test(description), false, "Description não deve conter Dr./Dra.");
     assert.equal(/\bDra?\./i.test(bodyText), false, "Texto visível do body não deve conter Dr./Dra.");
     assert.match(bodyText, /Médica Veterinária/);
+  });
+
+  it("usa terminologia Sinais Clínicos, CTA 'Agendar uma consulta' e exibe referência bibliográfica", () => {
+    const navLink = doc.querySelector('#site-header nav[aria-label="Navegação principal"] a[href="#sintomas"]');
+    assert.equal(navLink?.textContent.trim(), "Sinais Clínicos");
+
+    const ctaLink = doc.querySelector('[data-cta="sintomas"]');
+    assert.equal(ctaLink?.textContent.trim(), "Agendar uma consulta");
+
+    const reference = doc.querySelector("#sintomas [data-clinical-reference]");
+    assert.ok(reference, "Deve exibir referência bibliográfica na seção #sintomas");
+    const refText = reference.textContent;
+    assert.match(refText, /MOONEY/i);
+    assert.match(refText, /PETERSON/i);
+    assert.match(refText, /Manual de Endocrinologia em Cães e Gatos/i);
+    assert.match(refText, /Roca/i);
+    assert.match(refText, /2015/);
+
+    const visibleBody = doc.body.cloneNode(true);
+    visibleBody.querySelectorAll("script, style").forEach((el) => el.remove());
+    const visibleText = visibleBody.textContent || "";
+    const title = doc.querySelector("title")?.textContent || "";
+    const description = doc.querySelector('meta[name="description"]')?.getAttribute("content") || "";
+
+    assert.equal(/\bsintomas?\b/i.test(visibleText), false, "Texto visível não deve conter sintoma/sintomas");
+    assert.equal(/\bsintomas?\b/i.test(title), false, "Title não deve conter sintoma/sintomas");
+    assert.equal(/\bsintomas?\b/i.test(description), false, "Description não deve conter sintoma/sintomas");
   });
 });

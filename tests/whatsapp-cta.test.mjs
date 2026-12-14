@@ -49,6 +49,10 @@ describe("WhatsApp CTAs e Rastreamento", () => {
 
     assert.notEqual(heroMsg, clinicasMsg);
     assert.notEqual(heroMsg, sintomasMsg);
+    assert.equal(
+      sintomasMsg,
+      "Olá, M. V. Andreza! Tudo bem?\nTenho observado alguns sinais no meu pet que podem estar relacionados a alterações hormonais e gostaria de saber como faço para agendar uma avaliação com você.\nDesde já, agradeço pela atenção!"
+    );
     assert.match(heroMsg, /pet/i);
     assert.match(sintomasMsg, /sinais/i);
     assert.match(flutuanteMsg, /cão ou gato/i);
