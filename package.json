@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Landing page single-file de Endocrinologia e Metabologia Veterinária — Dra. Andreza Moreira (Volta Redonda e Sul Fluminense/RJ)",
+  "description": "Landing page single-file de Endocrinologia e Metabologia Veterinária — Médica Veterinária Andreza Moreira (Volta Redonda e Sul Fluminense/RJ)",
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
     "build:css": "node scripts/build-css.mjs",

@@ -32,10 +32,10 @@ describe("WhatsApp CTAs e Rastreamento", () => {
 
   it("buildWhatsAppUrl gera link wa.me válido com texto UTF-8 codificado", () => {
     const { app } = loadApp();
-    const url = app.buildWhatsAppUrl("(24) 98888-7777", "Olá, Dra. Andreza! Atenção: cão.");
+    const url = app.buildWhatsAppUrl("(24) 98888-7777", "Olá, Andreza! Atenção: cão.");
     assert.equal(
       url,
-      "https://wa.me/24988887777?text=Ol%C3%A1%2C%20Dra.%20Andreza!%20Aten%C3%A7%C3%A3o%3A%20c%C3%A3o."
+      "https://wa.me/24988887777?text=Ol%C3%A1%2C%20Andreza!%20Aten%C3%A7%C3%A3o%3A%20c%C3%A3o."
     );
     assert.equal(app.buildWhatsAppUrl("", "Olá"), "#");
   });
@@ -53,6 +53,10 @@ describe("WhatsApp CTAs e Rastreamento", () => {
     assert.match(sintomasMsg, /sinais/i);
     assert.match(flutuanteMsg, /cão ou gato/i);
     assert.match(clinicasMsg, /médico-veterinário|clínica parceira|atendimento volante|encaminhamento/i);
+
+    for (const msg of [heroMsg, sintomasMsg, flutuanteMsg, clinicasMsg]) {
+      assert.equal(/\bDra?\./i.test(msg), false, "Mensagens de WhatsApp não devem usar Dr./Dra.");
+    }
   });
 
   it("todos os CTAs exigidos (hero, sintomas, clinicas, flutuante, header) recebem wa.me e atributos seguros", () => {

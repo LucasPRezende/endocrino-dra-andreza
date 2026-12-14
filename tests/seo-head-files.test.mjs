@@ -69,7 +69,7 @@ describe("SEO Head, JSON-LD (@graph), Imagens, robots.txt e sitemap.xml", () => 
     assert.ok(specialist, "Deve existir nó Physician + Person no @graph");
     assert.equal(vetCare.medicalSpecialty, "Endocrinologia Veterinária");
     assert.equal(specialist.medicalSpecialty, "Endocrinologia Veterinária");
-    assert.equal(specialist.name, "Dra. Andreza Moreira");
+    assert.equal(specialist.name, "Andreza Moreira");
 
     const expectedCities = [
       "Volta Redonda",

@@ -162,4 +162,15 @@ describe("Estrutura Semântica, Diretrizes Visuais, SEO e Assets", () => {
       "Rodapé deve exibir a logo completa oficial da marca"
     );
   });
+
+  it("não utiliza o título Dr./Dra. nos textos visíveis nem no title/description", () => {
+    const title = doc.querySelector("title")?.textContent || "";
+    const description = doc.querySelector('meta[name="description"]')?.getAttribute("content") || "";
+    const bodyText = doc.body?.textContent || "";
+
+    assert.equal(/\bDra?\./i.test(title), false, "Title não deve conter Dr./Dra.");
+    assert.equal(/\bDra?\./i.test(description), false, "Description não deve conter Dr./Dra.");
+    assert.equal(/\bDra?\./i.test(bodyText), false, "Texto visível do body não deve conter Dr./Dra.");
+    assert.match(bodyText, /Médica Veterinária/);
+  });
 });

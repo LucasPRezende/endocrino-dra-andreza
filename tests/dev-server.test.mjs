@@ -30,7 +30,7 @@ describe("Servidor Estático Local (scripts/dev-server.mjs)", () => {
       assert.equal(homeRes.status, 200);
       assert.match(homeRes.headers.get("content-type"), /^text\/html/);
       const homeText = await homeRes.text();
-      assert.match(homeText, /Dra\. Andreza Moreira/);
+      assert.match(homeText, /Andreza Moreira/);
 
       const imgRes = await fetch(`${base}/assets/img/dra-andreza.webp`);
       assert.equal(imgRes.status, 200);
