@@ -114,6 +114,12 @@ describe("Estrutura Semântica, Diretrizes Visuais, SEO e Assets", () => {
     assert.ok(sobre.querySelector('[data-editable="curriculo"]'));
     assert.ok(sobre.querySelector('[data-editable="especializacao"]'));
     assert.match(sobre.textContent, /CRMV-RJ/);
+    assert.match(sobre.textContent, /UFRRJ/);
+    assert.match(sobre.textContent, /2021/);
+    assert.match(sobre.textContent, /Unyleya/);
+    assert.match(sobre.textContent, /NAUS/);
+    assert.match(sobre.textContent, /UFRGS/);
+    assert.match(sobre.textContent, /Patologia Clínica Veterinária/);
   });
 
   it("rodapé inclui cidades atendidas, links sociais e aviso legal do CFMV", () => {
@@ -124,7 +130,9 @@ describe("Estrutura Semântica, Diretrizes Visuais, SEO e Assets", () => {
     assert.match(cities, /Resende/);
 
     assert.ok(footer.querySelector('[data-social="instagram"]'));
-    assert.ok(footer.querySelector('[data-social="email"]'));
+    const emailLink = footer.querySelector('[data-social="email"]');
+    assert.ok(emailLink);
+    assert.equal(emailLink.getAttribute("href"), "mailto:andreza.moreiras.vet@gmail.com");
 
     const cfmv = footer.querySelector("[data-cfmv-notice]").textContent;
     assert.match(cfmv, /CFMV/);

@@ -72,7 +72,10 @@ describe("WhatsApp CTAs e Rastreamento", () => {
       assert.ok(el, `Esperado elemento [data-cta="${ctaName}"] no DOM`);
 
       const href = el.getAttribute("href");
-      assert.ok(href && href.startsWith("https://wa.me/"), `CTA ${ctaName} deve abrir wa.me`);
+      assert.ok(
+        href && href.startsWith("https://wa.me/5522988576830?text="),
+        `CTA ${ctaName} deve abrir wa.me/5522988576830`
+      );
       assert.equal(el.getAttribute("target"), "_blank");
       assert.equal(el.getAttribute("rel"), "noopener noreferrer");
 
