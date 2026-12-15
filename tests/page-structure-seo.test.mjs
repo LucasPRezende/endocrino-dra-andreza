@@ -111,6 +111,7 @@ describe("Estrutura Semântica, Diretrizes Visuais, SEO e Assets", () => {
   it("seção Sobre possui placeholders editáveis de CRMV-RJ, currículo e especialização", () => {
     const sobre = doc.getElementById("sobre");
     assert.ok(sobre.querySelector('[data-editable="crmv"]'));
+    assert.equal(sobre.querySelector('[data-editable="crmv"]').textContent.trim(), "CRMV-RJ Nº 17386");
     assert.ok(sobre.querySelector('[data-editable="curriculo"]'));
     assert.ok(sobre.querySelector('[data-editable="especializacao"]'));
     assert.match(sobre.textContent, /CRMV-RJ/);
@@ -133,6 +134,7 @@ describe("Estrutura Semântica, Diretrizes Visuais, SEO e Assets", () => {
     const emailLink = footer.querySelector('[data-social="email"]');
     assert.ok(emailLink);
     assert.equal(emailLink.getAttribute("href"), "mailto:andreza.moreiras.vet@gmail.com");
+    assert.equal(footer.querySelector('[data-editable="crmv-footer"]').textContent.trim(), "CRMV-RJ Nº 17386");
 
     const cfmv = footer.querySelector("[data-cfmv-notice]").textContent;
     assert.match(cfmv, /CFMV/);
