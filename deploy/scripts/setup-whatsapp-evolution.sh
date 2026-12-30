@@ -264,8 +264,11 @@ else
   die "Script de cron nao encontrado: ${CRON_SCRIPT}"
 fi
 
-# 8. Aplica migrations e reconstroi apenas o endocrino-app
+# 8. Reconstroi migrator, aplica migrations e reconstroi apenas o endocrino-app
 cd "$PROJECT_DIR"
+log "Reconstruindo imagem do migrator (para incluir novas migrations)..."
+docker compose -f docker-compose.vps.yml --env-file .env.vps build endocrino-migrator
+
 log "Aplicando migrations no PostgreSQL exclusivo (endocrino-postgres)..."
 docker compose -f docker-compose.vps.yml --env-file .env.vps run --rm endocrino-migrator npm run db:migrate
 

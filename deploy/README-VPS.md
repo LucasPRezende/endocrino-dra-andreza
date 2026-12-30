@@ -130,9 +130,10 @@ EVOLUTION_INSTANCE_NAME=nome_da_instancia_andreza
 # Gere com: openssl rand -hex 32
 WHATSAPP_CRON_SECRET=SEGREDO_FORTE_GERADO_COM_OPENSSL
 ```
-2. Aplique a migration e recrie o container da aplicação:
+2. Reconstrua o migrator, aplique a migration e recrie o container da aplicação:
 ```bash
 cd /opt/endocrino-andreza
+docker compose -f docker-compose.vps.yml --env-file .env.vps build endocrino-migrator
 docker compose -f docker-compose.vps.yml --env-file .env.vps run --rm endocrino-migrator npm run db:migrate
 docker compose -f docker-compose.vps.yml --env-file .env.vps up -d --build
 ```
@@ -155,5 +156,6 @@ cd /opt/endocrino-andreza
 git pull
 docker compose -f docker-compose.vps.yml --env-file .env.vps up -d --build
 # Se houver nova migration:
+# docker compose -f docker-compose.vps.yml --env-file .env.vps build endocrino-migrator
 # docker compose -f docker-compose.vps.yml --env-file .env.vps run --rm endocrino-migrator npm run db:migrate
 ```
