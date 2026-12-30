@@ -1,0 +1,1 @@
+ALTER TABLE "settings" ADD COLUMN "cert_pin_envelope_enc" text;

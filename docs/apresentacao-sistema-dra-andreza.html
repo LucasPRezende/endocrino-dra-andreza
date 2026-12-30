@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Gestão Clínica — Dra. Andreza Moreira | Endocrinologia Veterinária</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    :root {
+      --purple: #512462;
+      --purple-dark: #3B1848;
+      --lavender: #F3ECF6;
+      --lavender-soft: #FAF7FC;
+      --emerald: #10B981;
+      --emerald-dark: #065F46;
+      --emerald-soft: #ECFDF5;
+      --ink: #1E293B;
+      --muted: #475569;
+      --bg: #FAFAFA;
+      --border: rgba(81, 36, 98, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 9.6pt;
+      line-height: 1.48;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    h1, h2, h3, h4, .heading {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--purple);
+      line-height: 1.22;
+    }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      padding: 13mm 15mm 15mm 15mm;
+      background: #FFFFFF;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Cabeçalho de página interna */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .page-header-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-header-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--purple);
+      padding: 2px;
+      object-fit: contain;
+    }
+
+    .page-header-brand span {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--purple);
+    }
+
+    .page-header-section {
+      font-size: 7.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-dark);
+      background: var(--emerald-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    /* Rodapé fixo da página */
+    .page-footer {
+      position: absolute;
+      left: 15mm;
+      right: 15mm;
+      bottom: 8.5mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 7.6pt;
+      color: var(--muted);
+    }
+
+    /* Capa / Página 1 */
+    .cover-banner {
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 11px;
+    }
+
+    .cover-banner h1 {
+      color: #FFFFFF;
+      font-size: 18pt;
+      font-weight: 800;
+      margin-top: 5px;
+      margin-bottom: 5px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #A7F3D0;
+      font-size: 7.4pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .cover-sub {
+      font-size: 9.4pt;
+      color: #F3ECF6;
+      line-height: 1.42;
+      max-width: 122mm;
+    }
+
+    .cover-logo-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 7px 9px;
+      width: 31mm;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .cover-logo-box img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Tipografia e utilitários */
+    .section-kicker {
+      font-size: 7.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-dark);
+      margin-bottom: 3px;
+    }
+
+    .section-title {
+      font-size: 15.5pt;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .section-lead {
+      font-size: 9.4pt;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      break-inside: avoid;
+    }
+
+    .card-lavender {
+      background: var(--lavender-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      break-inside: avoid;
+    }
+
+    .card-emerald {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 11px;
+      padding: 11px 12px;
+      break-inside: avoid;
+    }
+
+    .card-purple {
+      background: var(--purple);
+      color: #FFFFFF;
+      border-radius: 11px;
+      padding: 12px 14px;
+      break-inside: avoid;
+    }
+
+    .card-purple h3, .card-purple h4 {
+      color: #FFFFFF;
+    }
+
+    .card h3 {
+      font-size: 10.6pt;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card h4 {
+      font-size: 9.5pt;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 7.4pt;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--lavender);
+      color: var(--purple);
+      margin-bottom: 5px;
+    }
+
+    .pill-green {
+      background: #D1FAE5;
+      color: var(--emerald-dark);
+    }
+
+    ul.clean {
+      list-style: none;
+      margin-top: 4px;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 13px;
+      margin-bottom: 3.5px;
+      font-size: 8.9pt;
+    }
+
+    ul.clean li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--emerald);
+      font-weight: 900;
+    }
+
+    /* Tabelas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 8.5pt;
+      break-inside: avoid;
+    }
+
+    th {
+      background: var(--purple);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 6px 8px;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-weight: 700;
+      font-size: 8.2pt;
+    }
+
+    th:first-child { border-top-left-radius: 7px; }
+    th:last-child { border-top-right-radius: 7px; }
+
+    td {
+      padding: 5.5px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #FAF7FC;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .highlight-row td {
+      background: #ECFDF5 !important;
+      font-weight: 600;
+    }
+
+    /* Fluxo passo a passo */
+    .step-box {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      break-inside: avoid;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--purple);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-weight: 800;
+      font-size: 9.5pt;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .flow-arrow {
+      text-align: center;
+      color: var(--purple);
+      font-size: 11pt;
+      font-weight: 800;
+      line-height: 1;
+      margin: 3px 0;
+    }
+
+    /* Extrato simulado e receita simulada */
+    .mock-doc {
+      border: 1.5px solid rgba(81, 36, 98, 0.25);
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 10px 12px;
+      font-size: 8.4pt;
+      break-inside: avoid;
+    }
+
+    .mock-doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--purple);
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+      font-weight: 700;
+      color: var(--purple);
+      font-size: 8.6pt;
+    }
+
+    .formula-box {
+      background: var(--lavender);
+      border-left: 3.5px solid var(--purple);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 8.6pt;
+      margin-top: 6px;
+    }
+
+    .mt-8 { margin-top: 8px; }
+    .mt-10 { margin-top: 10px; }
+    .mt-12 { margin-top: 12px; }
+    .mb-6 { margin-bottom: 6px; }
+    .text-sm { font-size: 8.6pt; color: var(--muted); }
+    .bold { font-weight: 700; color: var(--ink); }
+    .purple { color: var(--purple); font-weight: 700; }
+    .green { color: var(--emerald-dark); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PÁGINA 1: CAPA & VISÃO GERAL ==================== -->
+  <section class="page">
+    <div class="cover-banner">
+      <div>
+        <span class="cover-badge">Sistema Pronto · MVP v1 Concluído (Sprints 1–4)</span>
+        <h1>Sistema de Gestão Clínica e Financeira para Endocrinologia Veterinária</h1>
+        <p class="cover-sub">
+          Pensado sob medida para a rotina volante e domiciliar da <strong>M. V. Andreza Moreira (CRMV-RJ Nº 17386)</strong> em Volta Redonda e 11 cidades do Sul Fluminense.
+        </p>
+      </div>
+      <div class="cover-logo-box">
+        <img src="../assets/img/logo-completa.webp" alt="Logotipo Andreza Moreira Endocrinologia Veterinária">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-lavender">
+        <span class="pill">Por que criar um sistema próprio?</span>
+        <h3>Feito para quem atende em várias clínicas + domicílio</h3>
+        <p class="text-sm" style="color: var(--ink); margin-top: 4px;">
+          Sistemas veterinários comuns são feitos para clínica fixa (com estoque, internação e recepção). Na atuação volante, a dor real é outra: <strong>controlar o aluguel de sala de cada clínica parceira</strong>, emitir <strong>receitas detalhadas com agilidade</strong>, acompanhar <strong>curvas glicêmicas e hormônios ao longo dos meses</strong> e não perder o prazo de retorno dos pacientes crônicos.
+        </p>
+      </div>
+
+      <div class="card-emerald">
+        <span class="pill pill-green">Como você vai usar no dia a dia</span>
+        <h3>Celular na rua + Notebook ou Tablet no consultório</h3>
+        <ul class="clean">
+          <li><strong>No celular (entre atendimentos):</strong> ver a agenda da cidade do dia, abrir rota no Maps, confirmar consulta no WhatsApp em 1 clique e dar baixa no pagamento.</li>
+          <li><strong>No notebook ou tablet (em consulta/casa):</strong> ler exames com ajuda de IA, visualizar gráficos de evolução, gerar receitas em PDF timbrado e fechar o mês das clínicas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8">
+      <p class="section-kicker">Os 4 pilares do sistema (Fase 1 — MVP)</p>
+      <h2 class="section-title" style="font-size: 12.8pt; margin-bottom: 2px;">Tudo conectado a partir de cada atendimento</h2>
+    </div>
+
+    <div class="grid-2 mt-8" style="gap: 8px;">
+      <div class="card" style="padding: 9px 11px;">
+        <span class="pill">Pilar 1 · Financeiro Volante</span>
+        <h3 style="font-size: 10pt;">Controle por Clínica, Retornos e Lucro Real</h3>
+        <ul class="clean">
+          <li>Cada clínica parceira tem sua taxa fixa padrão de sala por consulta.</li>
+          <li>Retornos gratuitos dentro do prazo continuam contabilizando o custo da sala corretamente.</li>
+          <li>Atendimentos em domicílio registram taxa de deslocamento e gastos com insumos.</li>
+          <li><strong>Fechamento mensal em 1 clique:</strong> gera o extrato pronto para enviar à clínica parceira.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="padding: 9px 11px;">
+        <span class="pill">Pilar 2 · Prontuário &amp; Exames com IA</span>
+        <h3 style="font-size: 10pt;">Histórico Endocrino Visual sem Redigitar Laudos</h3>
+        <ul class="clean">
+          <li>Ficha organizada: Responsável Legal → Pets + clínica/veterinário que encaminhou.</li>
+          <li>Você sobe o PDF do exame e a <strong>IA lê e pré-preenche</strong> glicemia, frutosamina, T4, TSH, cortisol, colesterol, enzimas hepáticas e função renal.</li>
+          <li><strong>Você revisa e confirma</strong> antes de salvar.</li>
+          <li>Gráficos automáticos de <strong>Curva Glicêmica</strong>, peso/ECC e hormônios + calculadoras clínicas.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="padding: 9px 11px;">
+        <span class="pill">Pilar 3 · Receitas &amp; Documentos Automáticos</span>
+        <h3 style="font-size: 10pt;">PDF Timbrado Profissional em Segundos</h3>
+        <ul class="clean">
+          <li><strong>Receita Simples</strong> com modelos prontos (ex.: início de insulina, hipoglicemia).</li>
+          <li><strong>Receita Manipulada</strong> com cálculo automático de cápsulas/doses para 30, 60 ou 90 dias.</li>
+          <li><strong>Pedido de Exames</strong> com instruções automáticas de jejum e horário de coleta.</li>
+          <li><strong>Contra-referência e Recibo de Pagamento</strong> gerados em 1 clique para enviar no WhatsApp.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="padding: 9px 11px;">
+        <span class="pill">Pilar 4 · Agenda Regional &amp; WhatsApp</span>
+        <h3 style="font-size: 10pt;">Menos Deslocamento e Zero Paciente Esquecido</h3>
+        <ul class="clean">
+          <li>Agenda organizada por blocos de cidade e clínica parceira (ex.: terça em Volta Redonda, quinta em Resende).</li>
+          <li>Lista automática de consultas de amanhã para confirmar no WhatsApp em 1 clique.</li>
+          <li><strong>Radar de Retornos Crônicos:</strong> alerta quando vencem 15, 30, 90 ou 180 dias para reavaliação, com mensagem pronta no WhatsApp.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-purple mt-8" style="padding: 10px 13px; display: flex; justify-content: space-between; align-items: center; gap: 14px;">
+      <div>
+        <h3 style="font-size: 10.5pt;">Landing Page + Sistema no mesmo endereço</h3>
+        <p style="font-size: 8.5pt; color: #F3ECF6; margin-top: 3px;">
+          O site atual continua no ar divulgando seu trabalho para responsáveis legais e clínicas, enquanto o sistema funciona em uma área privada protegida por senha (ex.: <strong>app.seudominio.com.br</strong>), acessível de qualquer celular ou computador.
+        </p>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <span style="display: inline-block; background: var(--emerald); color: #03261F; font-weight: 800; font-size: 8.3pt; padding: 5px 10px; border-radius: 8px;">Uso exclusivo<br>Dra. Andreza</span>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Dra. Andreza Moreira · Endocrinologia e Metabologia Veterinária · CRMV-RJ Nº 17386</span>
+      <span>Página 1 de 9</span>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 2: JORNADA COMPLETA DO ATENDIMENTO ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-header-brand">
+        <img src="../assets/img/logo-simbolo.webp" alt="Símbolo">
+        <span>Sistema Dra. Andreza Moreira · Endocrinologia Veterinária</span>
+      </div>
+      <span class="page-header-section">Visão de Fluxo</span>
+    </div>
+
+    <p class="section-kicker">Do agendamento ao retorno</p>
+    <h2 class="section-title">Como o sistema funciona na prática, passo a passo</h2>
+    <p class="section-lead">
+      A grande vantagem de ter tudo integrado é que você preenche a informação <strong>uma única vez</strong> e ela alimenta prontuário, documentos, lembretes e financeiro automaticamente.
+    </p>
+
+    <div class="step-box">
+      <div class="step-num">1</div>
+      <div style="flex: 1;">
+        <h4>Agendamento Regionalizado (Clínica Parceira ou Domicílio)</h4>
+        <p class="text-sm" style="color: var(--ink);">
+          Você escolhe o pet, o tipo de atendimento (<em>1ª consulta, retorno no prazo, retorno avulso ou curva glicêmica</em>) e o local. Se for clínica parceira, o sistema já puxa a taxa padrão de sala daquela clínica. Se for domiciliar, puxa o endereço do responsável legal e abre o botão de rota.
+        </p>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+
+    <div class="step-box">
+      <div class="step-num">2</div>
+      <div style="flex: 1;">
+        <h4>Confirmação 24h antes via WhatsApp em 1 Clique (Custo Zero)</h4>
+        <p class="text-sm" style="color: var(--ink);">
+          Na tela inicial do celular aparece a lista <strong>"Consultas de Amanhã"</strong>. Com um toque no botão <em>WhatsApp</em>, o sistema abre a conversa já com o texto preenchido (nome do pet, horário, clínica/endereço e o que levar na consulta). Você só confere e aperta Enviar.
+        </p>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+
+    <div class="step-box">
+      <div class="step-num">3</div>
+      <div style="flex: 1;">
+        <h4>Consulta Endocrina + Leitura de Exames por Inteligência Artificial</h4>
+        <p class="text-sm" style="color: var(--ink);">
+          Durante ou após a consulta, você registra peso, escore corporal (ECC 1–9), massa muscular (EMM), pressão arterial, sinais clínicos e conduta. Ao subir o PDF do exame enviado pelo responsável legal ou laboratório, a <strong>IA lê o laudo e preenche os campos numéricos</strong>; você revisa lado a lado e confirma para atualizar os gráficos evolutivos.
+        </p>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+
+    <div class="step-box">
+      <div class="step-num">4</div>
+      <div style="flex: 1;">
+        <h4>Emissão de Receitas, Pedido de Exames e Contra-referência em PDF</h4>
+        <p class="text-sm" style="color: var(--ink);">
+          Sem sair do prontuário, você escolhe um modelo pronto ou monta a fórmula manipulada (o sistema calcula a quantidade total de cápsulas). Gera o <strong>PDF timbrado</strong> pronto para assinar e enviar no WhatsApp, além do <strong>Laudo de Contra-referência</strong> preenchido com um clique para o veterinário que encaminhou o pet.
+        </p>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+
+    <div class="step-box">
+      <div class="step-num">5</div>
+      <div style="flex: 1;">
+        <h4>Conclusão, Lançamento Financeiro Automático e Agendamento do Próximo Retorno</h4>
+        <p class="text-sm" style="color: var(--ink);">
+          Ao tocar em <strong>"Concluir Atendimento"</strong>, o sistema registra o pagamento do responsável legal (já liberando o <strong>Recibo de Pagamento em PDF</strong> para o WhatsApp), lança a taxa de sala da clínica no fechamento do mês e, se houver prazo de retorno marcado (ex.: 30 dias), agenda o lembrete automaticamente.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-lavender mt-12">
+      <h4>O que o sistema NÃO faz no MVP (fica preparado para a Fase 2)</h4>
+      <div class="grid-2 mt-8" style="gap: 8px;">
+        <p class="text-sm" style="color: var(--ink);">
+          <strong>Portal do Responsável Legal (Fase 2):</strong> área com link exclusivo onde o responsável responde pré-anamnese antes da consulta e anota a glicemia/insulina feita em casa.
+        </p>
+        <p class="text-sm" style="color: var(--ink);">
+          <strong>Receitas Controladas (Fase 3):</strong> fluxo especial integrado às exigências do MAPA/SIPEAGRO e ANVISA/SNCR para medicamentos sujeitos a retenção.
+        </p>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Dra. Andreza Moreira · Endocrinologia e Metabologia Veterinária · CRMV-RJ Nº 17386</span>
+      <span>Página 2 de 9</span>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 3: LÓGICA FINANCEIRA VOLANTE ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-header-brand">
+        <img src="../assets/img/logo-simbolo.webp" alt="Símbolo">
+        <span>Sistema Dra. Andreza Moreira · Endocrinologia Veterinária</span>
+      </div>
+      <span class="page-header-section">Financeiro Volante</span>
+    </div>
+
+    <p class="section-kicker">Lógica de contas e fechamento</p>
+    <h2 class="section-title">Como o sistema contabiliza salas, retornos e lucro real</h2>
+    <p class="section-lead">
+      Como o responsável legal paga diretamente a você e cada clínica parceira cobra uma taxa fixa de sala por consulta realizada, o sistema separa exatamente <strong>quanto entrou</strong> de <strong>quanto pertence à sala da clínica</strong>.
+    </p>
+
+    <div class="card">
+      <h3>Regra de Ouro por Atendimento (exemplos ilustrativos)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Cenário do Atendimento</th>
+            <th class="num">Pago pelo Resp. Legal</th>
+            <th class="num">Taxa de Sala</th>
+            <th class="num">Outros Custos</th>
+            <th class="num">Saldo Líquido</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1ª Consulta</strong> na Clínica Parceira A<br><span class="text-sm">Padrão da Clínica A: R$ 60,00 / consulta</span></td>
+            <td class="num green">+ R$ 300,00</td>
+            <td class="num" style="color:#B91C1C;">− R$ 60,00</td>
+            <td class="num">R$ 0,00</td>
+            <td class="num bold">R$ 240,00</td>
+          </tr>
+          <tr>
+            <td><strong>Retorno gratuito (no prazo)</strong> na Clínica A<br><span class="text-sm">Responsável não paga, mas houve uso da sala*</span></td>
+            <td class="num">R$ 0,00</td>
+            <td class="num" style="color:#B91C1C;">− R$ 60,00</td>
+            <td class="num">R$ 0,00</td>
+            <td class="num" style="color:#B91C1C; font-weight:700;">− R$ 60,00</td>
+          </tr>
+          <tr>
+            <td><strong>Atendimento Domiciliar</strong> (ex.: Resende)<br><span class="text-sm">Consulta R$ 350 + Deslocamento R$ 50 − Combustível/Insumo</span></td>
+            <td class="num green">+ R$ 400,00</td>
+            <td class="num">R$ 0,00</td>
+            <td class="num" style="color:#B91C1C;">− R$ 45,00</td>
+            <td class="num bold">R$ 355,00</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>Total Consolidado desses 3 atendimentos</strong></td>
+            <td class="num">R$ 700,00</td>
+            <td class="num">− R$ 120,00</td>
+            <td class="num">− R$ 45,00</td>
+            <td class="num">R$ 535,00</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="text-sm" style="margin-top: 6px;">
+        * <strong>Flexibilidade total:</strong> a taxa de sala vem preenchida pelo cadastro da clínica, mas pode ser editada ou zerada naquela consulta específica (ex.: se a clínica parceira isentar a sala nos retornos). Cancelamentos e faltas não geram taxa de sala.
+      </p>
+    </div>
+
+    <div class="grid-2 mt-10">
+      <div class="mock-doc">
+        <div class="mock-doc-head">
+          <span>EXTRATO MENSAL · CLÍNICA PARCEIRA A</span>
+          <span>Ref.: Nov/2026</span>
+        </div>
+        <p class="text-sm" style="color: var(--ink); margin-bottom: 5px;">
+          Gerado automaticamente em PDF ou texto para WhatsApp no fim do mês:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Paciente</th>
+              <th>Tipo</th>
+              <th class="num">Sala</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>04/11</td><td>Thor (SRD)</td><td>1ª Consulta</td><td class="num">R$ 60,00</td></tr>
+            <tr><td>11/11</td><td>Mia (Siamês)</td><td>1ª Consulta</td><td class="num">R$ 60,00</td></tr>
+            <tr><td>18/11</td><td>Thor (SRD)</td><td>Retorno</td><td class="num">R$ 60,00</td></tr>
+            <tr><td>25/11</td><td>Mel (Poodle)</td><td>Curva Glic.</td><td class="num">R$ 60,00</td></tr>
+            <tr class="highlight-row">
+              <td colspan="3"><strong>Total a repassar à Clínica A (4 atend.)</strong></td>
+              <td class="num"><strong>R$ 240,00</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="text-sm" style="margin-top: 6px;">
+          Status no painel: <span class="pill pill-green" style="margin:0;">Em aberto → Marcar como Pago</span>
+        </p>
+      </div>
+
+      <div class="card-lavender">
+        <span class="pill">Visão do Mês (DRE Simples)</span>
+        <h3>Quanto sobrou de verdade no mês?</h3>
+        <p class="text-sm" style="color: var(--ink); margin-top: 4px;">
+          No painel financeiro você acompanha o resultado real sem surpresas na hora de pagar as clínicas:
+        </p>
+        <div class="formula-box">
+          <strong>(+) Receita Bruta:</strong> Consultas + Retornos pagos + Taxas de deslocamento<br>
+          <strong>(−) Aluguel de Salas:</strong> Soma das taxas de todas as clínicas parceiras<br>
+          <strong>(−) Custos Operacionais:</strong> Combustível, pedágio, fitas de glicemia, seringas, taxas de maquininha<br>
+          <strong>(=) Lucro Líquido Real da Dra. Andreza</strong>
+        </div>
+        <ul class="clean mt-8">
+          <li><strong>Recibo em 1 clique:</strong> confirmou o pagamento, já emite o recibo timbrado para o WhatsApp.</li>
+          <li><strong>Alerta de pendências:</strong> mostra se algum responsável ainda ficou de transferir o Pix ou pagar retorno.</li>
+          <li><strong>Ranking por local:</strong> mostra quais clínicas e cidades trazem melhor retorno líquido.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Dra. Andreza Moreira · Endocrinologia e Metabologia Veterinária · CRMV-RJ Nº 17386</span>
+      <span>Página 3 de 9</span>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 4: PRONTUÁRIO, EXAMES COM IA & GRÁFICOS ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-header-brand">
+        <img src="../assets/img/logo-simbolo.webp" alt="Símbolo">
+        <span>Sistema Dra. Andreza Moreira · Endocrinologia Veterinária</span>
+      </div>
+      <span class="page-header-section">Prontuário &amp; IA</span>
+    </div>
+
+    <p class="section-kicker">Inteligência aplicada à especialidade</p>
+    <h2 class="section-title">Exames lidos por IA e gráficos de evolução hormonal</h2>
+    <p class="section-lead">
+      Em endocrinologia, a decisão clínica depende de comparar os valores ao longo de semanas e meses. O sistema elimina o trabalho braçal de digitar laudos mantendo <strong>100% do controle clínico com você</strong>.
+    </p>
+
+    <div class="card-lavender">
+      <h4 style="margin-bottom: 6px;">Como funciona a leitura automática de exames (sem risco de erro silencioso)</h4>
+      <div class="grid-3" style="gap: 8px;">
+        <div class="card" style="padding: 8px 10px;">
+          <span class="pill">1. Upload</span>
+          <p class="text-sm" style="color: var(--ink);">Você sobe o PDF do laboratório (ou foto nítida pelo celular) direto no prontuário do pet.</p>
+        </div>
+        <div class="card" style="padding: 8px 10px;">
+          <span class="pill">2. Extração por IA</span>
+          <p class="text-sm" style="color: var(--ink);">A IA lê o laudo e pré-preenche data, glicemia, frutosamina, T4, TSH, cortisol, colesterol, FA, ALT, creatinina e SDMA.</p>
+        </div>
+        <div class="card" style="padding: 8px 10px; border-color: var(--emerald);">
+          <span class="pill pill-green">3. Sua Conferência</span>
+          <p class="text-sm" style="color: var(--ink);">Os campos aparecem ao lado do PDF original. <strong>Nada vai para o gráfico sem você conferir e clicar em Confirmar.</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-10">
+      <div class="card">
+        <span class="pill">Gráfico Automático · Diabetes Mellitus</span>
+        <h3>Curva Glicêmica com Cálculo de Nadir</h3>
+        <p class="text-sm" style="margin-bottom: 6px;">
+          Basta lançar os horários e medições (ou importar do laudo): o gráfico marca automaticamente a <strong>faixa-alvo</strong>, o <strong>nadir</strong> (ponto mais baixo), a média e a dose de insulina usada no dia.
+        </p>
+        <!-- Gráfico SVG ilustrativo de Curva Glicêmica -->
+        <svg viewBox="0 0 320 148" width="100%" style="background:#FAF7FC; border-radius:8px; border:1px solid rgba(81,36,98,0.12);">
+          <!-- Faixa alvo 100-250 mg/dL -->
+          <rect x="38" y="42" width="266" height="62" fill="#10B981" fill-opacity="0.14"/>
+          <text x="43" y="99" font-size="7.6" fill="#065F46" font-weight="700">Faixa-alvo (100–250 mg/dL)</text>
+          <!-- Eixos -->
+          <line x1="38" y1="16" x2="38" y2="122" stroke="#512462" stroke-opacity="0.3" stroke-width="1"/>
+          <line x1="38" y1="122" x2="304" y2="122" stroke="#512462" stroke-opacity="0.3" stroke-width="1"/>
+          <!-- Labels Y -->
+          <text x="8" y="24" font-size="7.5" fill="#475569">350</text>
+          <text x="8" y="46" font-size="7.5" fill="#475569">250</text>
+          <text x="8" y="106" font-size="7.5" fill="#475569">100</text>
+          <!-- Labels X -->
+          <text x="42" y="135" font-size="7.5" fill="#475569">08h</text>
+          <text x="95" y="135" font-size="7.5" fill="#475569">10h</text>
+          <text x="148" y="135" font-size="7.5" fill="#475569">12h</text>
+          <text x="201" y="135" font-size="7.5" fill="#475569">14h</text>
+          <text x="254" y="135" font-size="7.5" fill="#475569">16h</text>
+          <text x="289" y="135" font-size="7.5" fill="#475569">18h</text>
+          <!-- Linha da curva -->
+          <polyline fill="none" stroke="#512462" stroke-width="2.5" points="48,26 101,56 154,84 207,97 260,72 295,44"/>
+          <!-- Pontos -->
+          <circle cx="48" cy="26" r="3.5" fill="#512462"/>
+          <circle cx="101" cy="56" r="3.5" fill="#512462"/>
+          <circle cx="154" cy="84" r="3.5" fill="#512462"/>
+          <circle cx="207" cy="97" r="5" fill="#10B981" stroke="#065F46" stroke-width="1.5"/>
+          <circle cx="260" cy="72" r="3.5" fill="#512462"/>
+          <circle cx="295" cy="44" r="3.5" fill="#512462"/>
+          <!-- Destaque Nadir -->
+          <text x="172" y="114" font-size="8" fill="#065F46" font-weight="800">Nadir: 118 mg/dL (14h)</text>
+          <text x="180" y="23" font-size="7.5" fill="#512462" font-weight="700">Dose: 4 UI Glargina (08h)</text>
+        </svg>
+      </div>
+
+      <div class="card">
+        <span class="pill">Calculadoras + Evolução Crônica</span>
+        <h3>Apoio Rápido Durante a Consulta</h3>
+        <ul class="clean">
+          <li><strong>Gráficos por doença:</strong>
+            <br>• <em>Cushing:</em> Cortisol pós-ACTH/trilostano + Fosfatase Alcalina.<br>
+            • <em>Tireoide:</em> T4 Total / T4 Livre / TSH + Creatinina + Pressão Arterial.<br>
+            • <em>Obesidade:</em> Peso (kg) + Escore Corporal (ECC 1–9).
+          </li>
+          <li style="margin-top: 5px;"><strong>Calculadora de Dose (UI/kg e mg/kg):</strong> informa o peso e a dose desejada; calcula os mg/dia ou UI por aplicação.</li>
+          <li><strong>Calculadora Calórica (RER / MER):</strong> calcula automaticamente as kcal/dia ideais para plano de emagrecimento seguro (perda de 1–2% por semana) e converte em gramas da ração do paciente.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mt-10">
+      <h4>Marcadores Estruturados Já Previstos no Prontuário Endocrino</h4>
+      <p class="text-sm" style="color: var(--ink); margin-top: 3px;">
+        <strong>Metabólico &amp; Diabetes:</strong> Glicemia, Frutosamina, Colesterol, Triglicerídeos ·
+        <strong>Tireoide:</strong> T4 Total, T4 Livre por diálise, TSH ·
+        <strong>Adrenal (Cushing/Addison):</strong> Cortisol Basal, Cortisol 4h e 8h (Supressão Dexametasona), Cortisol Pós-ACTH / Pós-Trilostano ·
+        <strong>Órgãos-alvo &amp; Biometria:</strong> FA, ALT, Creatinina, SDMA, Pressão Arterial Sistólica (PAS), Peso, ECC (1–9) e EMM.
+      </p>
+    </div>
+
+    <div class="page-footer">
+      <span>Dra. Andreza Moreira · Endocrinologia e Metabologia Veterinária · CRMV-RJ Nº 17386</span>
+      <span>Página 4 de 9</span>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 5: RECEITAS, EXAMES & AGENDA WHATSAPP ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-header-brand">
+        <img src="../assets/img/logo-simbolo.webp" alt="Símbolo">
+        <span>Sistema Dra. Andreza Moreira · Endocrinologia Veterinária</span>
+      </div>
+      <span class="page-header-section">Receitas &amp; Agenda</span>
+    </div>
+
+    <p class="section-kicker">Produtividade no consultório e parceria ética</p>
+    <h2 class="section-title">Receitas automáticas, pedidos com preparo e contra-referência</h2>
+    <p class="section-lead">
+      Todos os documentos saem em <strong>PDF A4 timbrado (modelo Clássico Editorial)</strong> com sua <strong>logo oficial</strong>, marca d'água discreta, <strong>CRMV-RJ Nº 17386</strong>, <strong>Cadastro MAPA MV00480272022</strong>, código identificador único e espaço exato para o carimbo da assinatura digital ICP-Brasil.
+    </p>
+
+    <div class="grid-2">
+      <div class="mock-doc">
+        <div class="mock-doc-head">
+          <span>EXEMPLO · RECEITA MANIPULADA</span>
+          <span>Cálculo Automático</span>
+        </div>
+        <p style="font-size: 8.3pt; margin-bottom: 5px;">
+          Você preenche apenas os dados da prescrição e o sistema calcula a quantidade total exata para a farmácia de manipulação:
+        </p>
+        <div style="background: var(--lavender-soft); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; font-size: 8.2pt;">
+          <strong>Entrada da Dra. Andreza:</strong><br>
+          • Ativo: <strong>Trilostano</strong> · Concentração: <strong>15 mg</strong><br>
+          • Forma: <strong>Cápsula</strong> · Frequência: <strong>2x ao dia (a cada 12h)</strong><br>
+          • Duração do tratamento: <strong>30 dias</strong>
+        </div>
+        <div class="formula-box" style="margin-top: 6px;">
+          <strong>Saída automática no PDF:</strong><br>
+          <em>"Manipular <strong>60 cápsulas</strong> de Trilostano 15 mg (2 doses/dia × 30 dias). Administrar 1 cápsula por via oral, a cada 12 horas, junto com alimento."</em>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill">7 Tipos de Documentos</span>
+        <h3>Emitidos em 1 clique direto da consulta</h3>
+        <ul class="clean" style="font-size: 7.9pt; line-height: 1.32;">
+          <li><strong>1. Receita Simples + 7 Modelos Prontos:</strong> protocolos de endocrinologia pré-cadastrados para adaptar peso e dose em segundos.</li>
+          <li><strong>2. Receita Manipulada:</strong> cápsulas, biscoitos, suspensão ou gel com cálculo automático de unidades e margem extra.</li>
+          <li><strong>3. Receita de Controle Especial:</strong> em <strong>2 vias</strong> (Portaria 344/98, com quadros de comprador e fornecedor) ou <strong>3 vias</strong> (MAPA 837/2025), validade de <strong>30 ou 180 dias</strong> (uso contínuo), já pronta para assinatura ICP-Brasil.</li>
+          <li><strong>4. Pedido de Exames com Preparo:</strong> <em>Supressão</em>, <em>ACTH/Trilostano</em> e <em>Curva</em> já imprimem jejum e horários de coleta.</li>
+          <li><strong>5. Laudo de Contra-referência:</strong> resumo clínico, exames confirmados, medicações e alertas para o colega parceiro.</li>
+          <li><strong>6. Recibo &amp; Extrato A4:</strong> valor por extenso, pronto para <strong>assinatura ICP-Brasil em 1 clique</strong> e envio no WhatsApp.</li>
+          <li><strong>7. Termos &amp; Atestados (CFMV 1.321 + Trilostano):</strong> 11 termos (incluindo o <strong>TCLE de Uso de Trilostano</strong>) + 2 atestados pré-preenchidos, com opção de <strong>2 vias</strong> e testemunha.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mt-10">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <span class="pill pill-green">Agenda Inteligente + WhatsApp em 1 Clique</span>
+          <h3>Como o sistema evita deslocamentos ruins e mantém seus retornos em dia</h3>
+        </div>
+      </div>
+      <div class="grid-3 mt-8" style="gap: 8px;">
+        <div class="card-lavender" style="padding: 8px 10px;">
+          <h4>Blocos por Cidade / Clínica</h4>
+          <p class="text-sm" style="color: var(--ink);">Defina turnos por região (ex.: Seg — Barra Mansa; Ter — Volta Redonda; Qui — Resende) e <strong>edite qualquer agendamento</strong> antes de concluir (trocando clínica/domicílio, data, horário ou tipo).</p>
+        </div>
+        <div class="card-lavender" style="padding: 8px 10px;">
+          <h4>WhatsApp Automático + 1 Clique</h4>
+          <p class="text-sm" style="color: var(--ink);">Lembretes automáticos na véspera, fila de revisão de retornos e <strong>envio de PDFs em 1 clique</strong> (com o link <strong>wa.me</strong> sempre disponível como alternativa manual).</p>
+        </div>
+        <div class="card-lavender" style="padding: 8px 10px;">
+          <h4>Radar de Retornos (15/30/90d)</h4>
+          <p class="text-sm" style="color: var(--ink);">Pacientes crônicos não somem: o painel avisa quem está com reavaliação vencendo nesta semana para você convidar em 1 clique.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Dra. Andreza Moreira · Endocrinologia e Metabologia Veterinária · CRMV-RJ Nº 17386</span>
+      <span>Página 5 de 9</span>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 6: CERTIFICADO DIGITAL & CONTROLADOS ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-header-brand">
+        <img src="../assets/img/logo-simbolo.webp" alt="Símbolo">
+        <span>Sistema Dra. Andreza Moreira · Endocrinologia Veterinária</span>
+      </div>
+      <span class="page-header-section">Certificado Digital</span>
+    </div>
+
+    <p class="section-kicker">Validade jurídica hoje e preparo para o futuro</p>
+    <h2 class="section-title">Gov.br vs. Certificado Digital: qual escolher para você?</h2>
+    <p class="section-lead">
+      A lei brasileira (Lei nº 14.063/2020) e as regras do <strong>CFMV</strong>, <strong>MAPA (SIPEAGRO)</strong> e <strong>ANVISA</strong> exigem níveis diferentes de assinatura conforme o tipo de medicamento prescrito.
+    </p>
+
+    <div class="grid-3">
+      <div class="card" style="padding: 9px 10px;">
+        <span class="pill" style="background:#FEE2E2; color:#991B1B;">Assinatura Simples</span>
+        <p class="text-sm" style="color: var(--ink);">Colar imagem do carimbo/assinatura no PDF. <strong>Não tem validade legal</strong> para receita digital; serve só se for imprimir e assinar à caneta.</p>
+      </div>
+      <div class="card" style="padding: 9px 10px;">
+        <span class="pill">Avançada (Gov.br atual)</span>
+        <p class="text-sm" style="color: var(--ink);">Aceita em receitas comuns e atestados simples, mas é manual (precisa baixar e subir no site/app Gov.br) e <strong>não serve para controlados</strong>.</p>
+      </div>
+      <div class="card-emerald" style="padding: 9px 10px;">
+        <span class="pill pill-green">Qualificada (ICP-Brasil)</span>
+        <p class="text-sm" style="color: var(--ink);">Validade jurídica máxima (validável no site oficial do governo <em>validar.iti.gov.br</em>). Aceita em todas as farmácias e exigida para controlados.</p>
+      </div>
+    </div>
+
+    <div class="card mt-10">
+      <h3>Comparativo Prático das Opções de Certificado para a sua Rotina</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Opção</th>
+            <th>Custo Aproximado</th>
+            <th>Funciona no Celular + PC?</th>
+            <th>Assina em 1 Clique no Sistema?</th>
+            <th>Prepara para Controlados?</th>
+            <th>Indicação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Gov.br (Prata/Ouro)</strong></td>
+            <td>Gratuito</td>
+            <td>Sim (app Gov.br)</td>
+            <td>Não (processo manual fora do sistema)</td>
+            <td><strong>Não atende</strong> (apenas login no SIPEAGRO)</td>
+            <td>Bom apenas para o começo do MVP</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>e-CPF A1 ICP-Brasil</strong><br><span class="text-sm">(Arquivo digital, validade 1 ano)</span></td>
+            <td>~R$ 120 a R$ 200 / ano</td>
+            <td><strong>Sim (100% móvel via sistema)</strong></td>
+            <td><strong>Sim!</strong> Você digita seu PIN e o sistema já gera o PDF assinado</td>
+            <td><strong>Sim</strong> (exigido em magistrais e farmácias)</td>
+            <td><strong>RECOMENDADA (Melhor opção geral)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>e-CPF A3 em Nuvem</strong><br><span class="text-sm">(ex.: BirdID, VIDaaS, SafeID)</span></td>
+            <td>~R$ 150 a R$ 300 / ano</td>
+            <td>Sim (aprova por biometria no app)</td>
+            <td>Mais complexo e caro de integrar ao sistema próprio</td>
+            <td>Sim (excelente em portais homologados)</td>
+            <td>Alternativa se não quiser arquivo no servidor</td>
+          </tr>
+          <tr>
+            <td><strong>e-CPF A3 Token USB / Cartão</strong></td>
+            <td>~R$ 250 a R$ 400 (1–3 anos)</td>
+            <td><strong>Não</strong> (depende de entrada USB no notebook)</td>
+            <td>Não funciona pelo celular</td>
+            <td>Sim (no computador)</td>
+            <td><strong>Não recomendado</strong> para rotina volante</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2 mt-10">
+      <div class="card-lavender">
+        <span class="pill">Como será a transição sem dor</span>
+        <h4>Assinatura em 1 Clique já pronta (e-CPF A1)</h4>
+        <p class="text-sm" style="color: var(--ink); margin-top: 3px;">
+          O sistema já está pronto para seu <strong>e-CPF A1 (.pfx)</strong> em <em>Configurações</em>: o arquivo fica criptografado com <strong>AES-256-GCM</strong> e sua senha/PIN <strong>nunca é salva</strong>. Se a senha do arquivo for longa, você pode criar um <strong>PIN Rápido</strong> (6+ dígitos, protegido com <em>Argon2id</em> + trava após 5 erros) e assinar em 1 clique — validável no <em>validar.iti.gov.br</em>.
+        </p>
+      </div>
+
+      <div class="card-purple">
+        <span class="pill pill-green" style="margin-bottom: 5px;">Controlados · O que já está pronto</span>
+        <h4 style="font-size: 9.8pt;">Receituário de Controle Especial no Sistema</h4>
+        <p style="font-size: 8.1pt; color: #F3ECF6; margin-top: 4px; line-height: 1.4;">
+          • <strong>Já disponível aqui:</strong> manipulados controlados pela <strong>Portaria MAPA 837/2025 (3 vias)</strong> e receituário de controle especial em <strong>2 vias (Portaria 344/98)</strong> com quadros de comprador e fornecedor, numeração automática <strong>MV00480272022</strong> e opção de uso contínuo (180 dias).<br>
+          • <strong>Portais oficiais externos:</strong> medicamentos <strong>industrializados no SIPEAGRO</strong> e receitas digitais com <strong>QR Code SNCR</strong> em drogarias continuam nos portais do governo.<br>
+          • <strong>Histórico unificado:</strong> basta arquivar o PDF oficial na aba <strong>Anexos</strong> para manter o prontuário sempre completo.
+        </p>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Dra. Andreza Moreira · Endocrinologia e Metabologia Veterinária · CRMV-RJ Nº 17386</span>
+      <span>Página 6 de 9</span>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 7: NOVIDADES DA ROTINA DIÁRIA ==================== -->
+  <section class="page" style="padding-bottom: 16mm;">
+    <div class="page-header" style="margin-bottom: 10px;">
+      <div class="page-header-brand">
+        <img src="../assets/img/logo-simbolo.webp" alt="Símbolo">
+        <span>Sistema Dra. Andreza Moreira · Endocrinologia Veterinária</span>
+      </div>
+      <span class="page-header-section">Novidades da Rotina</span>
+    </div>
+
+    <p class="section-kicker">Evoluções feitas sob medida após 5 anos de histórico real</p>
+    <h2 class="section-title" style="font-size: 16.5pt; margin-bottom: 4px;">Novidades da rotina diária para atender ainda mais rápido</h2>
+    <p class="section-lead" style="font-size: 8.8pt; margin-bottom: 10px; line-height: 1.38;">
+      Com o seu histórico completo migrado, adicionamos recursos práticos que refletem exatamente o jeito que você já trabalha na rua e no consultório — sem complicar nenhuma tela.
+    </p>
+
+    <div class="grid-2" style="gap: 8px;">
+      <div class="card" style="padding: 8px 11px;">
+        <span class="pill" style="margin-bottom: 3px;">Lista de Pacientes</span>
+        <h3 style="font-size: 9.8pt; margin-bottom: 2px;">Filtro Ativos / Óbito / Todos</h3>
+        <p class="text-sm" style="color: var(--ink); font-size: 8pt; line-height: 1.35;">
+          Por padrão, a lista mostra apenas os <strong>pacientes ativos</strong>. Quando um paciente partir, você pode registrar a data com carinho e ele sai automaticamente da fila de lembretes — <strong>evitando enviar mensagem de retorno por engano</strong> para o Responsável Legal.
+        </p>
+      </div>
+
+      <div class="card" style="padding: 8px 11px;">
+        <span class="pill pill-green" style="margin-bottom: 3px;">Prontuário mais ágil</span>
+        <h3 style="font-size: 9.8pt; margin-bottom: 2px;">Botão rápido "+ Registrar Peso"</h3>
+        <p class="text-sm" style="color: var(--ink); font-size: 8pt; line-height: 1.35;">
+          No topo da ficha do paciente, você registra peso (e escore corporal, se quiser) em poucos segundos, mesmo fora de uma consulta completa. O número já entra no histórico e <strong>atualiza o gráfico de evolução na hora</strong>.
+        </p>
+      </div>
+
+      <div class="card" style="padding: 8px 11px;">
+        <span class="pill" style="margin-bottom: 3px;">Acesso instantâneo</span>
+        <h3 style="font-size: 9.8pt; margin-bottom: 2px;">Busca rápida no topo</h3>
+        <p class="text-sm" style="color: var(--ink); font-size: 8pt; line-height: 1.35;">
+          Aperte <strong>Ctrl+K</strong> no computador (ou toque na <strong>lupa</strong> no celular) para encontrar qualquer paciente ou Responsável Legal em segundos — seja pelo nome, raça, cidade, telefone ou CPF.
+        </p>
+      </div>
+
+      <div class="card" style="padding: 8px 11px;">
+        <span class="pill" style="margin-bottom: 3px;">Cadastro sempre em dia</span>
+        <h3 style="font-size: 9.8pt; margin-bottom: 2px;">Alerta discreto de dados faltantes</h3>
+        <p class="text-sm" style="color: var(--ink); font-size: 8pt; line-height: 1.35;">
+          Se faltar o <strong>WhatsApp</strong> ou o <strong>CPF</strong> do Responsável Legal, o sistema mostra um aviso gentil com o botão <strong>Completar cadastro</strong>. Assim você atualiza aos poucos, sem travar o atendimento nem quebrar seus envios.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-lavender" style="margin-top: 8px; padding: 9px 11px;">
+      <span class="pill pill-green" style="margin-bottom: 3px;">Receituário do seu jeito</span>
+      <h3 style="font-size: 9.8pt; margin-bottom: 2px;">Receita Mista &amp; Texto Livre na mesma folha</h3>
+      <p class="text-sm" style="color: var(--ink); font-size: 8pt; line-height: 1.35;">
+        Você não precisa mais separar receitas quando o tratamento mistura tipos diferentes de compra. Na mesma receita timbrada A4, dá para combinar itens de <strong>Farmácia Humana</strong>, <strong>Uso Veterinário</strong> e <strong>Manipulado</strong> — além de um <strong>campo amplo de texto livre</strong> para orientar tudo com clareza em uma única entrega para o Responsável Legal.
+      </p>
+      <div class="grid-3" style="gap: 7px; margin-top: 6px;">
+        <div class="card" style="padding: 6px 8px;">
+          <strong style="color: var(--purple); font-size: 8pt;">Uso Veterinário</strong>
+          <p class="text-sm" style="font-size: 7.6pt; line-height: 1.28;">Etiqueta clara para itens comprados em loja ou clínica veterinária.</p>
+        </div>
+        <div class="card" style="padding: 6px 8px;">
+          <strong style="color: var(--emerald-dark); font-size: 8pt;">Farmácia Humana</strong>
+          <p class="text-sm" style="font-size: 7.6pt; line-height: 1.28;">Identifica medicamentos que o Responsável Legal encontra em drogaria.</p>
+        </div>
+        <div class="card" style="padding: 6px 8px;">
+          <strong style="color: var(--purple); font-size: 8pt;">Manipulado</strong>
+          <p class="text-sm" style="font-size: 7.6pt; line-height: 1.28;">Combina fórmulas especiais junto com os demais cuidados do dia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 8px; padding: 9px 11px;">
+      <span class="pill" style="margin-bottom: 3px;">Economize digitação todos os dias</span>
+      <h3 style="font-size: 9.8pt; margin-bottom: 2px;">Blocos de Orientação em 1 clique</h3>
+      <p class="text-sm" style="color: var(--ink); font-size: 8pt; line-height: 1.35;">
+        Chega de copiar e colar instruções longas em toda receita. Agora você marca caixinhas simples no rodapé e o texto completo entra formatado no PDF. Os <strong>6 textos padrão</strong> já vêm prontos e você pode editar ou criar novos quando quiser em <strong>Modelos &amp; Mensagens</strong>:
+      </p>
+      <div class="grid-2" style="gap: 6px; margin-top: 5px;">
+        <ul class="clean" style="margin-top: 0; font-size: 7.9pt; line-height: 1.34;">
+          <li><strong>Protocolo de Insulinoterapia</strong> (aplicação, seringa e geladeira)</li>
+          <li><strong>Sinais de Alerta</strong> (hipoglicemia e hiperglicemia)</li>
+          <li><strong>Trilostano (HAC)</strong> (alimento, coleta e sinais para suspender)</li>
+        </ul>
+        <ul class="clean" style="margin-top: 0; font-size: 7.9pt; line-height: 1.34;">
+          <li><strong>Levotiroxina Sódica</strong> (horário, marca e retorno)</li>
+          <li><strong>Política de WhatsApp (48h)</strong> (dúvidas e urgência 24h)</li>
+          <li><strong>Responsabilidades do Responsável Legal</strong> no tratamento</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap: 8px; margin-top: 8px;">
+      <div class="card-emerald" style="padding: 9px 11px;">
+        <span class="pill pill-green" style="margin-bottom: 3px;">Parceria com outros colegas</span>
+        <h3 style="font-size: 9.6pt; margin-bottom: 2px;">Carta de Encaminhamento para Especialista</h3>
+        <p class="text-sm" style="color: var(--ink); font-size: 7.9pt; line-height: 1.35;">
+          Além da contra-referência para a clínica parceira, você agora emite cartas prontas para encaminhar o paciente a <strong>Cardiologia</strong>, <strong>Nefrologia</strong>, <strong>Dermatologia</strong>, <strong>Gastroenterologia</strong>, <strong>Internação / Urgência</strong> ou <strong>Outra Especialidade</strong> — já com alertas importantes de cuidado contínuo.
+        </p>
+      </div>
+
+      <div class="card-purple" style="padding: 9px 11px;">
+        <span class="pill pill-green" style="margin-bottom: 4px;">Histórico e emissão organizados</span>
+        <h4 style="font-size: 9.6pt;">Destaque visual "Controle Especial"</h4>
+        <p style="font-size: 7.9pt; color: #F3ECF6; margin-top: 3px; line-height: 1.35;">
+          Tanto as novas <strong>Receitas de Controle Especial</strong> emitidas no prontuário quanto as receitas antigas importadas aparecem com uma etiqueta destacada na lista de documentos. Assim você localiza rapidamente o que foi prescrito em cada época para o Responsável Legal.
+        </p>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Dra. Andreza Moreira · Endocrinologia e Metabologia Veterinária · CRMV-RJ Nº 17386</span>
+      <span>Página 7 de 9</span>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 8: HISTÓRICO COMPLETO, RESUMO POR IA & ANEXOS ==================== -->
+  <section class="page" style="padding-bottom: 16mm;">
+    <div class="page-header" style="margin-bottom: 10px;">
+      <div class="page-header-brand">
+        <img src="../assets/img/logo-simbolo.webp" alt="Símbolo">
+        <span>Sistema Dra. Andreza Moreira · Endocrinologia Veterinária</span>
+      </div>
+      <span class="page-header-section">Histórico &amp; Anexos</span>
+    </div>
+
+    <p class="section-kicker">Mais visão clínica antes de cada retorno</p>
+    <h2 class="section-title" style="font-size: 16pt; margin-bottom: 4px;">Histórico Completo, Resumo por IA &amp; Anexos</h2>
+    <p class="section-lead" style="font-size: 8.8pt; margin-bottom: 10px; line-height: 1.38;">
+      Reunimos tudo o que já aconteceu com cada paciente em uma linha do tempo fácil de ler, com apoio de resumo inteligente, espaço seguro para exames de imagem e cadastro mais completo.
+    </p>
+
+    <div class="card-lavender" style="padding: 9px 11px;">
+      <span class="pill" style="margin-bottom: 3px;">Linha do tempo única</span>
+      <h3 style="font-size: 9.8pt; margin-bottom: 2px;">Aba Histórico: toda a vida clínica do paciente em um só lugar</h3>
+      <p class="text-sm" style="color: var(--ink); font-size: 8.1pt; line-height: 1.36;">
+        Ao abrir a aba <strong>Histórico</strong> dentro da ficha do paciente, você vê tudo organizado por ano, do registro mais recente ao mais antigo, com filtros rápidos por tipo:
+      </p>
+      <div class="grid-4" style="gap: 6px; margin-top: 6px;">
+        <div class="card" style="padding: 5px 7px; text-align: center;">
+          <strong style="color: var(--purple); font-size: 7.9pt;">Consultas</strong>
+          <p class="text-sm" style="font-size: 7.2pt; line-height: 1.25;">Local, tipo e diagnósticos</p>
+        </div>
+        <div class="card" style="padding: 5px 7px; text-align: center;">
+          <strong style="color: var(--purple); font-size: 7.9pt;">Documentos</strong>
+          <p class="text-sm" style="font-size: 7.2pt; line-height: 1.25;">Receitas, pedidos e cartas</p>
+        </div>
+        <div class="card" style="padding: 5px 7px; text-align: center;">
+          <strong style="color: var(--emerald-dark); font-size: 7.9pt;">Exames &amp; Pesos</strong>
+          <p class="text-sm" style="font-size: 7.2pt; line-height: 1.25;">Laudos e evolução ponderal</p>
+        </div>
+        <div class="card" style="padding: 5px 7px; text-align: center;">
+          <strong style="color: var(--emerald-dark); font-size: 7.9pt;">Anexos</strong>
+          <p class="text-sm" style="font-size: 7.2pt; line-height: 1.25;">Imagens e fotos clínicas</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-emerald" style="margin-top: 8px; padding: 9px 11px;">
+      <span class="pill pill-green" style="margin-bottom: 3px;">Preparação rápida para o retorno</span>
+      <h3 style="font-size: 9.8pt; margin-bottom: 2px;">Resumir Histórico com Inteligência Artificial</h3>
+      <p class="text-sm" style="color: var(--ink); font-size: 8.1pt; line-height: 1.36;">
+        Antes de atender um caso antigo ou complexo, toque em <strong>Resumir Histórico</strong>. Em poucos segundos, o sistema organiza uma leitura clara e objetiva com os principais pontos:
+      </p>
+      <div class="grid-3" style="gap: 6px; margin-top: 6px;">
+        <div class="card" style="padding: 6px 8px;">
+          <strong style="color: var(--purple); font-size: 8pt;">Principais Achados</strong>
+          <p class="text-sm" style="font-size: 7.5pt; line-height: 1.28;">Evolução de peso, sinais e exames já confirmados por você.</p>
+        </div>
+        <div class="card" style="padding: 6px 8px;">
+          <strong style="color: var(--purple); font-size: 8pt;">Medicações em Uso</strong>
+          <p class="text-sm" style="font-size: 7.5pt; line-height: 1.28;">Terapias citadas nas receitas e planos registrados.</p>
+        </div>
+        <div class="card" style="padding: 6px 8px;">
+          <strong style="color: var(--emerald-dark); font-size: 8pt;">Alertas &amp; Seguimento</strong>
+          <p class="text-sm" style="font-size: 7.5pt; line-height: 1.28;">Alergias, doenças crônicas e pontos para revisar no retorno.</p>
+        </div>
+      </div>
+      <p class="text-sm" style="color: var(--ink); font-size: 7.8pt; line-height: 1.34; margin-top: 6px; background: #FFFFFF; border-left: 3px solid var(--emerald); padding: 5px 8px; border-radius: 5px;">
+        <strong>Privacidade e cuidado clínico garantidos:</strong> o resumo exibe sempre o aviso de <strong>revisão humana obrigatória</strong> antes de qualquer conduta e <strong>nunca envia nome do paciente, CPF, telefone ou notas privadas</strong>.
+      </p>
+    </div>
+
+    <div class="grid-2" style="gap: 8px; margin-top: 8px;">
+      <div class="card" style="padding: 9px 11px;">
+        <span class="pill" style="margin-bottom: 3px;">Espaço privado e seguro</span>
+        <h3 style="font-size: 9.7pt; margin-bottom: 2px;">Anexos Gerais do Paciente</h3>
+        <p class="text-sm" style="color: var(--ink); font-size: 8pt; line-height: 1.35;">
+          Além dos exames de laboratório, agora existe um lugar só para guardar outros arquivos importantes do caso, com <strong>prévia de fotos direto na ficha</strong>:
+        </p>
+        <ul class="clean" style="margin-top: 4px; font-size: 7.9pt; line-height: 1.34;">
+          <li><strong>Laudos de Imagem:</strong> ultrassom, ecocardiograma, radiografias e elastografia.</li>
+          <li><strong>Fotos Clínicas:</strong> lesões de pele, evolução visual e registros fotográficos.</li>
+          <li><strong>Outros Documentos:</strong> relatórios externos e comprovantes em ambiente protegido, visível apenas após seu acesso com senha.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="padding: 9px 11px;">
+        <span class="pill pill-green" style="margin-bottom: 3px;">Ficha mais organizada</span>
+        <h3 style="font-size: 9.7pt; margin-bottom: 2px;">Cadastro Mais Completo &amp; Privado</h3>
+        <ul class="clean" style="margin-top: 3px; font-size: 7.9pt; line-height: 1.34;">
+          <li><strong>Perfil do Paciente:</strong> campos próprios para <strong>Porte</strong>, <strong>Temperamento</strong> e <strong>Doenças Crônicas</strong> (agora separados das alergias).</li>
+          <li><strong>Plano de Saúde:</strong> nome da operadora e número da carteirinha sempre à mão.</li>
+          <li><strong>Responsável Legal:</strong> espaço para <strong>RG</strong> e <strong>Data de Nascimento</strong> quando precisar emitir termos e atestados completos.</li>
+          <li><strong>Observações Internas Protegidas:</strong> anotações de bastidor exclusivas para você — <strong>nunca aparecem em receitas ou documentos enviados em PDF</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-purple" style="margin-top: 7px; padding: 8px 11px;">
+      <span class="pill pill-green" style="margin-bottom: 3px;">Organização feita para você</span>
+      <h4 style="font-size: 9.5pt;">Saneamento Automático &amp; Vínculo Rápido de Clínicas Parceiras</h4>
+      <p style="font-size: 7.8pt; color: #F3ECF6; margin-top: 2px; line-height: 1.34;">
+        Os dados herdados do VetSmart já foram organizados (porte, temperamento, doenças crônicas e notas internas nos campos certos, além das 15 cartas de encaminhamento atualizadas). Em <strong>Responsáveis &amp; Pets</strong>, use o filtro <strong>Sem clínica</strong> e o modo <strong>Vincular Clínicas</strong> para associar vários pacientes de uma vez ou direto no card — e ao marcar uma consulta na <strong>Agenda</strong>, a clínica padrão do paciente já vem selecionada automaticamente (sem gerar cobrança retroativa no financeiro).
+      </p>
+    </div>
+
+    <div class="page-footer">
+      <span>Dra. Andreza Moreira · Endocrinologia e Metabologia Veterinária · CRMV-RJ Nº 17386</span>
+      <span>Página 8 de 9</span>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 9: WHATSAPP AUTOMÁTICO & ENVIO DE PDF EM 1 CLIQUE ==================== -->
+  <section class="page" style="padding-bottom: 16mm;">
+    <div class="page-header" style="margin-bottom: 10px;">
+      <div class="page-header-brand">
+        <img src="../assets/img/logo-simbolo.webp" alt="Símbolo">
+        <span>Sistema Dra. Andreza Moreira · Endocrinologia Veterinária</span>
+      </div>
+      <span class="page-header-section">WhatsApp Automático</span>
+    </div>
+
+    <p class="section-kicker">Menos tempo digitando e anexando arquivos</p>
+    <h2 class="section-title" style="font-size: 16pt; margin-bottom: 4px;">WhatsApp Automático &amp; Envio de PDF em 1 Clique</h2>
+    <p class="section-lead" style="font-size: 8.9pt; margin-bottom: 12px; line-height: 1.42;">
+      O sistema agora se conecta ao seu próprio número de WhatsApp para enviar lembretes de consultas, preparar convites de retorno para você revisar e disparar receitas, recibos e extratos <strong>já com o arquivo PDF anexado</strong> — sem precisar baixar e anexar manualmente no celular.
+    </p>
+
+    <div class="grid-2" style="gap: 10px;">
+      <div class="card" style="padding: 11px 13px;">
+        <span class="pill pill-green" style="margin-bottom: 5px;">Piloto automático seguro</span>
+        <h3 style="font-size: 10.2pt; margin-bottom: 4px;">O que vai sozinho</h3>
+        <ul class="clean" style="font-size: 8.3pt; line-height: 1.44;">
+          <li><strong>Lembrete na véspera (09h):</strong> confirma data, horário e local das consultas de amanhã, evitando faltas e deslocamentos perdidos.</li>
+          <li><strong>Confirmação ao agendar:</strong> caixinha pronta na Agenda para avisar o <strong>Responsável Legal</strong> assim que marcar a consulta (você pode desmarcar ao lançar atendimentos antigos).</li>
+          <li><strong>Respostas direto no seu celular:</strong> o sistema não responde como robô; qualquer dúvida ou pedido de remarcação chega normalmente no seu WhatsApp.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="padding: 11px 13px;">
+        <span class="pill" style="margin-bottom: 5px;">Você no controle</span>
+        <h3 style="font-size: 10.2pt; margin-bottom: 4px;">Fila de Revisão de Retornos</h3>
+        <ul class="clean" style="font-size: 8.3pt; line-height: 1.44;">
+          <li><strong>7 dias antes do retorno:</strong> o sistema prepara a mensagem na aba <strong>WhatsApp</strong> da Central do Dia.</li>
+          <li><strong>Revise antes de disparar:</strong> você pode editar o texto, pular alguém ou enviar todos de uma vez com 1 clique.</li>
+          <li><strong>Trava de segurança:</strong> nunca envia para retornos antigos do histórico, pacientes com registro de óbito ou quem já tem nova consulta marcada.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 10px; padding: 11px 13px;">
+      <span class="pill pill-green" style="margin-bottom: 5px;">Adeus baixar e anexar</span>
+      <h3 style="font-size: 10.2pt; margin-bottom: 6px;">Envio em 1 Clique com PDF já Anexado</h3>
+      <div class="grid-3" style="gap: 8px;">
+        <div class="card-lavender" style="padding: 9px 10px;">
+          <h4 style="font-size: 8.9pt; margin-bottom: 3px;">Receitas, Exames &amp; Termos</h4>
+          <p class="text-sm" style="color: var(--ink); font-size: 7.9pt; line-height: 1.38;">
+            Ao clicar em <strong>Enviar PDF</strong> no prontuário, o sistema já manda a <strong>versão assinada ICP-Brasil</strong> (quando existir) com texto pronto para o <strong>Responsável Legal</strong>.
+          </p>
+        </div>
+        <div class="card-lavender" style="padding: 9px 10px;">
+          <h4 style="font-size: 8.9pt; margin-bottom: 3px;">Contra-referência &amp; Clínicas</h4>
+          <p class="text-sm" style="color: var(--ink); font-size: 7.9pt; line-height: 1.38;">
+            Escolha se deseja enviar o laudo para o <strong>Responsável Legal</strong> ou direto para o WhatsApp da <strong>clínica parceira / colega veterinário</strong>.
+          </p>
+        </div>
+        <div class="card-lavender" style="padding: 9px 10px;">
+          <h4 style="font-size: 8.9pt; margin-bottom: 3px;">Recibos &amp; Fechamento Mensal</h4>
+          <p class="text-sm" style="color: var(--ink); font-size: 7.9pt; line-height: 1.38;">
+            No Financeiro, envie o <strong>Recibo PDF</strong> ao Responsável Legal e o <strong>Extrato PDF do mês</strong> para a clínica parceira com apenas 1 clique.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap: 10px; margin-top: 10px;">
+      <div class="card-lavender" style="padding: 10px 12px;">
+        <span class="pill" style="margin-bottom: 4px;">Respeito &amp; Proteção do Número</span>
+        <h4 style="font-size: 9.4pt; margin-bottom: 3px;">Travas pensadas para sua rotina</h4>
+        <ul class="clean" style="font-size: 8pt; line-height: 1.4;">
+          <li><strong>Horário comercial:</strong> só dispara automáticos entre <strong>08h e 20h</strong>, com domingos pausados por padrão.</li>
+          <li><strong>Sem mensagens duplicadas:</strong> cada lembrete é enviado uma única vez por consulta ou retorno.</li>
+          <li><strong>Pausa individual:</strong> na ficha do <strong>Responsável Legal</strong>, você pode marcar <em>“Pausar lembretes automáticos”</em> quando preferir.</li>
+        </ul>
+      </div>
+
+      <div class="card-lavender" style="padding: 10px 12px;">
+        <span class="pill pill-green" style="margin-bottom: 4px;">Autonomia total</span>
+        <h4 style="font-size: 9.4pt; margin-bottom: 3px;">Reconecte em segundos em Configurações</h4>
+        <ul class="clean" style="font-size: 8pt; line-height: 1.4;">
+          <li><strong>Status ao vivo:</strong> veja se seu WhatsApp está conectado, envie uma mensagem de teste e ajuste os horários ou desligue qualquer régua quando quiser.</li>
+          <li><strong>QR Code na tela:</strong> se o celular desconectar algum dia, gere um novo QR Code e leia direto em <strong>Configurações</strong>.</li>
+          <li><strong>Plano B sempre ativo:</strong> se o envio automático estiver desconectado, o botão <strong>wa.me</strong> continua funcionando normalmente.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-purple" style="margin-top: 10px; padding: 10px 13px;">
+      <span class="pill pill-green" style="margin-bottom: 3px;">Preparado para crescer com você</span>
+      <h4 style="font-size: 9.6pt;">Atendimento humano hoje, pronto para confirmação automática amanhã</h4>
+      <p style="font-size: 8.1pt; color: #F3ECF6; margin-top: 3px; line-height: 1.4;">
+        Nesta etapa, o envio é de mão única para garantir que nenhuma dúvida clínica ou urgência seja respondida de forma impessoal. A estrutura já fica pronta para, se você desejar no futuro, reconhecer automaticamente respostas simples de confirmação de horário direto na sua agenda.
+      </p>
+    </div>
+
+    <div class="page-footer">
+      <span>Dra. Andreza Moreira · Endocrinologia e Metabologia Veterinária · CRMV-RJ Nº 17386</span>
+      <span>Página 9 de 9</span>
+    </div>
+  </section>
+
+</body>
+</html>

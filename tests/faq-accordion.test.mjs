@@ -11,7 +11,7 @@ const html = fs.readFileSync(path.resolve(__dirname, "..", "index.html"), "utf8"
 function loadDom() {
   return new JSDOM(html, {
     runScripts: "dangerously",
-    url: "https://draandrezamoreira.vet.br/"
+    url: "https://andrezamoreiravet.com/"
   });
 }
 

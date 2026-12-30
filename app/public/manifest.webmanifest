@@ -1,0 +1,59 @@
+{
+  "name": "Endocrino Vet · Andreza Moreira",
+  "short_name": "Endocrino Vet",
+  "description": "Sistema clínico, financeiro e documental de Endocrinologia Veterinária — Médica Veterinária Andreza Moreira · CRMV-RJ Nº 17386",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#512462",
+  "lang": "pt-BR",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Agenda do Dia",
+      "short_name": "Agenda",
+      "description": "Consultar atendimentos agendados por clínica parceira e domicílio",
+      "url": "/agenda",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Responsáveis & Pets",
+      "short_name": "Pacientes",
+      "description": "Acessar prontuários e cadastro de Responsáveis Legais e pacientes",
+      "url": "/pacientes",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

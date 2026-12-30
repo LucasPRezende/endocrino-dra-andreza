@@ -25,7 +25,7 @@ describe("SEO Head, JSON-LD (@graph), Imagens, robots.txt e sitemap.xml", () => 
     );
 
     const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute("href");
-    assert.equal(canonical, "https://definir-dominio.com.br/");
+    assert.equal(canonical, "https://andrezamoreiravet.com/");
 
     const ogTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute("content");
     const ogDescription = doc.querySelector('meta[property="og:description"]')?.getAttribute("content");
@@ -35,9 +35,9 @@ describe("SEO Head, JSON-LD (@graph), Imagens, robots.txt e sitemap.xml", () => 
 
     assert.ok(ogTitle && ogTitle.length > 0);
     assert.ok(ogDescription && ogDescription.length > 0);
-    assert.equal(ogImage, "https://definir-dominio.com.br/assets/img/dra-andreza.webp");
+    assert.equal(ogImage, "https://andrezamoreiravet.com/assets/img/dra-andreza.webp");
     assert.equal(ogLocale, "pt_BR");
-    assert.equal(ogUrl, "https://definir-dominio.com.br/");
+    assert.equal(ogUrl, "https://andrezamoreiravet.com/");
 
     const twCard = doc.querySelector('meta[name="twitter:card"]')?.getAttribute("content");
     const twTitle = doc.querySelector('meta[name="twitter:title"]')?.getAttribute("content");
@@ -47,7 +47,7 @@ describe("SEO Head, JSON-LD (@graph), Imagens, robots.txt e sitemap.xml", () => 
     assert.equal(twCard, "summary_large_image");
     assert.ok(twTitle && twTitle.length > 0);
     assert.ok(twDesc && twDesc.length > 0);
-    assert.equal(twImage, "https://definir-dominio.com.br/assets/img/dra-andreza.webp");
+    assert.equal(twImage, "https://andrezamoreiravet.com/assets/img/dra-andreza.webp");
   });
 
   it("JSON-LD @graph combina VeterinaryCare + Physician/Person com especialidade e as 6 cidades em areaServed", () => {
@@ -133,7 +133,7 @@ describe("SEO Head, JSON-LD (@graph), Imagens, robots.txt e sitemap.xml", () => 
     });
   });
 
-  it("robots.txt e sitemap.xml existem na raiz e referenciam https://definir-dominio.com.br/", () => {
+  it("robots.txt e sitemap.xml existem na raiz e referenciam https://andrezamoreiravet.com/", () => {
     const robotsPath = path.join(rootDir, "robots.txt");
     const sitemapPath = path.join(rootDir, "sitemap.xml");
 
@@ -143,11 +143,59 @@ describe("SEO Head, JSON-LD (@graph), Imagens, robots.txt e sitemap.xml", () => 
     const robots = fs.readFileSync(robotsPath, "utf8");
     assert.match(robots, /^User-agent:\s*\*/m);
     assert.match(robots, /^Allow:\s*\//m);
-    assert.match(robots, /^Sitemap:\s*https:\/\/definir-dominio\.com\.br\/sitemap\.xml/m);
+    assert.match(robots, /^Sitemap:\s*https:\/\/andrezamoreiravet\.com\/sitemap\.xml/m);
 
     const sitemap = fs.readFileSync(sitemapPath, "utf8");
     assert.match(sitemap, /<\?xml version="1\.0" encoding="UTF-8"\?>/);
     assert.match(sitemap, /xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/);
-    assert.match(sitemap, /<loc>https:\/\/definir-dominio\.com\.br\/<\/loc>/);
+    assert.match(sitemap, /<loc>https:\/\/andrezamoreiravet\.com\/<\/loc>/);
+  });
+
+  it("favicons oficiais (.ico, PNG 48x48, 192x192, apple-touch-icon) existem com assinatura válida e logo no JSON-LD", () => {
+    const icoPath = path.join(rootDir, "favicon.ico");
+    assert.ok(fs.existsSync(icoPath), "favicon.ico deve existir na raiz");
+    const icoBuf = fs.readFileSync(icoPath);
+    assert.deepEqual(Array.from(icoBuf.subarray(0, 4)), [0x00, 0x00, 0x01, 0x00]);
+
+    for (const rel of [
+      "assets/img/favicon-48x48.png",
+      "assets/img/favicon-192x192.png",
+      "assets/img/apple-touch-icon.png"
+    ]) {
+      const fullPath = path.join(rootDir, rel);
+      assert.ok(fs.existsSync(fullPath), `${rel} deve existir`);
+      const pngBuf = fs.readFileSync(fullPath);
+      assert.deepEqual(Array.from(pngBuf.subarray(0, 4)), [0x89, 0x50, 0x4e, 0x47]);
+    }
+
+    const iconLinks = Array.from(doc.querySelectorAll('link[rel="icon"]'));
+    assert.ok(iconLinks.some((el) => el.getAttribute("href") === "/favicon.ico"));
+    assert.ok(
+      iconLinks.some(
+        (el) =>
+          el.getAttribute("href") === "/assets/img/favicon-48x48.png" &&
+          el.getAttribute("sizes") === "48x48"
+      )
+    );
+    assert.ok(
+      iconLinks.some(
+        (el) =>
+          el.getAttribute("href") === "/assets/img/favicon-192x192.png" &&
+          el.getAttribute("sizes") === "192x192"
+      )
+    );
+    assert.ok(
+      !iconLinks.some((el) => (el.getAttribute("href") || "").startsWith("data:image/svg+xml")),
+      "Favicon não deve usar data:image/svg+xml"
+    );
+
+    const appleIcon = doc.querySelector('link[rel="apple-touch-icon"]');
+    assert.ok(appleIcon);
+    assert.equal(appleIcon.getAttribute("href"), "/assets/img/apple-touch-icon.png");
+
+    const ldScript = doc.querySelector('script[type="application/ld+json"]');
+    const jsonLd = JSON.parse(ldScript.textContent);
+    const vetCare = jsonLd["@graph"].find((node) => node["@type"] === "VeterinaryCare");
+    assert.equal(vetCare.logo, "https://andrezamoreiravet.com/assets/img/favicon-192x192.png");
   });
 });

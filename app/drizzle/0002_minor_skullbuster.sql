@@ -1,0 +1,1 @@
+ALTER TYPE "public"."document_type" ADD VALUE 'consent_term';

@@ -1,0 +1,1 @@
+ALTER TYPE "public"."document_type" ADD VALUE 'rx_controlled' BEFORE 'lab_order';

@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #512462;
+  --color-lavender: #F3ECF6;
+  --color-emerald: #10B981;
+  --color-ink: #1E293B;
+  --color-bg: #FAFAFA;
+}
+
+@theme {
+  --color-brand-primary: #512462;
+  --color-brand-lavender: #F3ECF6;
+  --color-brand-emerald: #10B981;
+  --color-brand-ink: #1E293B;
+  --color-brand-bg: #FAFAFA;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}

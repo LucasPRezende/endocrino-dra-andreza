@@ -1,0 +1,51 @@
+# ==============================================================================
+# Caddyfile — Landing Page Estática + Proxy Reverso para o Sistema (Next.js)
+# ==============================================================================
+# INSTRUÇÕES DE DEPLOY EM PRODUÇÃO (VPS):
+# 1. Domínio oficial configurado: andrezamoreiravet.com (raiz, www e app).
+# 2. Aponte os registros DNS A/AAAA do domínio raiz (@), "www" e "app" para o
+#    IP público da VPS antes de subir o profile "prod":
+#      docker compose --profile prod up -d --build
+# 3. O Caddy emite e renova certificados TLS/HTTPS (Let's Encrypt)
+#    automaticamente nas portas 80 e 443.
+# ==============================================================================
+
+{
+	# Opcional em produção: informe seu e-mail para alertas de renovação Let's Encrypt
+	# email andreza.moreiras.vet@gmail.com
+}
+
+# 1. Redireciona www.andrezamoreiravet.com -> andrezamoreiravet.com
+www.andrezamoreiravet.com {
+	redir https://andrezamoreiravet.com{uri} permanent
+}
+
+# 2. Landing page estática principal (index.html + assets/)
+andrezamoreiravet.com {
+	root * /srv/landing
+	encode zstd gzip
+
+	header {
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	@static_assets path /assets/* /robots.txt /sitemap.xml
+	header @static_assets Cache-Control "public, max-age=86400"
+
+	file_server
+}
+
+# 3. Sistema clínico/financeiro Next.js (proxy reverso para o container app:3000)
+app.andrezamoreiravet.com {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	reverse_proxy app:3000
+}
